@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIM SISTEM INFORMASI & MANAJEMEN — SMA Muhammadiyah 18 Jakarta</title>
+  <link rel="icon" type="image/jpeg" href="logo-timsim.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #eef4ff 0%, #f8fafc 45%, #e2e8f0 100%);
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .main-card {
+      width: 100%;
+      max-width: 1120px;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f7fc 60%, #e8effa 100%);
+      border: 1.5px solid #dbeafe;
+      border-radius: 32px;
+      padding: 48px 44px;
+      box-shadow:
+        0 25px 60px -15px rgba(23, 52, 118, 0.14),
+        0 8px 24px -8px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+    }
+
+    /* HEADER IDENTIK DENGAN LAMPIRAN */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo-wrap {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 5px;
+      box-shadow:
+        0 0 28px rgba(37, 99, 235, 0.22),
+        0 8px 20px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-top-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: clamp(20px, 2.8vw, 33px);
+      font-weight: 900;
+      color: #173476;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .cbt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: linear-gradient(135deg, #1d63ff 0%, #0f4ce8 100%);
+      color: #ffffff;
+      font-size: clamp(12px, 1.3vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(20, 86, 240, 0.32);
+    }
+
+    .cbt-pill .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: inline-block;
+    }
+
+    .brand-bottom-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .proprietary-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #fef9e7;
+      border: 1.5px solid #f5c342;
+      color: #8a3b08;
+      font-size: clamp(11px, 1.2vw, 14px);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 5px 15px;
+      border-radius: 999px;
+    }
+
+    .school-name {
+      font-size: clamp(16px, 1.9vw, 22px);
+      font-weight: 600;
+      color: #2c3e50;
+      letter-spacing: -0.01em;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #cbd5e1 50%, transparent 100%);
+    }
+
+    /* TOMBOL UTAMA DOWNLOAD GOOGLE DRIVE */
+    .download-hero {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-gdrive {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #173476 0%, #1d63ff 100%);
+      color: #ffffff;
+      padding: 24px 32px;
+      border-radius: 22px;
+      box-shadow: 0 16px 34px -8px rgba(23, 52, 118, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gdrive:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -8px rgba(29, 99, 255, 0.48);
+    }
+
+    .btn-gdrive svg {
+      width: 36px;
+      height: 36px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .btn-gdrive-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .btn-gdrive-title {
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-gdrive-sub {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    /* SECTION TUTORIAL YOUTUBE */
+    .tutor-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tutor-heading {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+    }
+
+    .tutor-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .yt-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      padding: 24px 18px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      color: #0f172a;
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .yt-card:hover {
+      transform: translateY(-4px);
+      border-color: #ef4444;
+      box-shadow: 0 14px 28px -8px rgba(239, 68, 68, 0.18);
+    }
+
+    .yt-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #fef2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .yt-badge svg {
+      width: 26px;
+      height: 26px;
+      fill: #dc2626;
+    }
+
+    .yt-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #173476;
+      margin-bottom: 4px;
+    }
+
+    .yt-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #dc2626;
+    }
+
+    @media (max-width: 860px) {
+      .main-card {
+        padding: 32px 20px;
+        gap: 26px;
+      }
+      .tutor-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-header {
+        text-align: center;
+      }
+      .brand-top-row, .brand-bottom-row {
+        justify-content: center;
+      }
+      .btn-gdrive {
+        flex-direction: column;
+        text-align: center;
+      }
+      .btn-gdrive-text {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="main-card">
+    <!-- HEADER BRANDING -->
+    <div class="brand-header">
+      <div class="logo-wrap">
+        <img src="logo-timsim.jpg" alt="Logo TIM SIM SMA Muhammadiyah 18 Jakarta" />
+      </div>
+
+      <div class="brand-info">
+        <div class="brand-top-row">
+          <span class="brand-title">TIM SISTEM INFORMASI & MANAJEMEN</span>
+          <span class="cbt-pill">
+            <span class="dot"></span>
+            <span>CBT ENGINE</span>
+          </span>
+        </div>
+
+        <div class="brand-bottom-row">
+          <span class="proprietary-badge">OFFICIAL PROPRIETARY</span>
+          <span class="school-name">SMA Muhammadiyah 18 Jakarta</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TOMBOL DOWNLOAD GOOGLE DRIVE -->
+    <div class="download-hero">
+      <a class="btn-gdrive" href="https://bit.ly/CBTSIPENA" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 16L7 11H10.5V4H13.5V11H17L12 16ZM5 18H19V20H5V18Z" />
+        </svg>
+        <div class="btn-gdrive-text">
+          <span class="btn-gdrive-title">Download Aplikasi ExamBro SIPENA</span>
+          <span class="btn-gdrive-sub">Android (.APK) • Laptop Windows (.EXE) • iOS (.SEB) — bit.ly/CBTSIPENA</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- 3 KARTU TUTORIAL YOUTUBE -->
+    <div class="tutor-section">
+      <div class="tutor-heading">Video Tutorial Pemasangan Per Perangkat</div>
+
+      <div class="tutor-grid">
+        <!-- 1. Android -->
+        <a class="yt-card" href="https://www.youtube.com/shorts/BttBMO6_WDY" target="_blank" rel="noopener">
+          <div class="yt-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+            </svg>
+          </div>
+          <div class="yt-title">Tutorial Android</div>
+          <div class="yt-sub">Tonton di YouTube Shorts →</div>
+        </a>
+
+        <!-- 2. Laptop -->
+        <a class="yt-card" href="https://youtu.be/xANCpA7pyiw" target="_blank" rel="noopener">
+          <div class="yt-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+            </svg>
+          </div>
+          <div class="yt-title">SIPENA Laptop</div>
+          <div class="yt-sub">Tonton di YouTube →</div>
+        </a>
+
+        <!-- 3. iOS iPhone / iPad -->
+        <a class="yt-card" href="https://youtube.com/shorts/AOJsRFw_ZiE?feature=share" target="_blank" rel="noopener">
+          <div class="yt-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+            </svg>
+          </div>
+          <div class="yt-title">SIPENA iOS (iPhone / iPad)</div>
+          <div class="yt-sub">Tonton di YouTube Shorts →</div>
+        </a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
